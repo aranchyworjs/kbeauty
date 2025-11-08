@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-BEAUTY PAVILION - Global B2B Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa726 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 13px;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover { color: #ff6b9d; }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(255,107,157,0.15) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1100px;
+            padding: 0 30px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            background: rgba(255,107,157,0.1);
+            border: 1px solid rgba(255,107,157,0.3);
+            border-radius: 50px;
+            color: #ff6b9d;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 0%, #ff6b9d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #aaa;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa726 100%);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255,107,157,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: #ff6b9d;
+            color: #ff6b9d;
+        }
+
+        .section {
+            padding: 100px 60px;
+        }
+
+        .section-dark {
+            background: #0f0f0f;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 70px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b9d;
+            box-shadow: 0 20px 40px rgba(255,107,157,0.2);
+        }
+
+        .category-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .category-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .category-count {
+            color: #ff6b9d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .expo-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .expo-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa726 100%);
+            border-color: transparent;
+        }
+
+        .expo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .expo-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .expo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .expo-image {
+            height: 200px;
+            background: linear-gradient(135deg, #ff6b9d20 0%, #ffa72620 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .expo-content {
+            padding: 25px;
+        }
+
+        .expo-location {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(255,107,157,0.2);
+            border-radius: 20px;
+            color: #ff6b9d;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .expo-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .expo-date {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .expo-companies {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .stats-section {
+            background: #0a0a0a;
+            padding: 80px 60px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa726 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            background: #000;
+            padding: 60px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa726 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-desc {
+            color: #666;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .footer-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b9d;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media (max-width: 968px) {
+            .categories-grid { grid-template-columns: repeat(2, 1fr); }
+            .expo-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 42px; }
+            .nav { padding: 20px 30px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="https://kbeautypavilion.com" class="logo">kbeautypavilion.com</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#directory">Directory</a></li>
+            <li><a href="#exhibitions">Exhibitions</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">🇰🇷 GLOBAL K-BEAUTY B2B PLATFORM</div>
+            <h1>Connect with Korea's<br>Premier Beauty Brands & Manufacturers</h1>
+            <p>Discover Korea’s premium beauty brands, OEM/ODM experts, <br>ingredient suppliers, and packaging solutions.</p>
+            <div class="hero-buttons">
+                <a href="#directory" class="btn btn-primary">Explore Directory</a>
+                <a href="#exhibitions" class="btn btn-secondary">View Exhibitions</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="directory">
+        <h2 class="section-title">Company Directory</h2>
+        <p class="section-subtitle">Browse Korea's finest cosmetic manufacturers and suppliers</p>
+        
+        <div class="categories-grid">
+            <div class="category-card" onclick="filterCompanies('brands')">
+                <div class="category-icon">💄</div>
+                <div class="category-title">Cosmetic Brands</div>
+                <div class="category-count">850+ Companies</div>
+            </div>
+
+            <div class="category-card" onclick="filterCompanies('oem')">
+                <div class="category-icon">🏭</div>
+                <div class="category-title">OEM/ODM</div>
+                <div class="category-count">420+ Manufacturers</div>
+            </div>
+
+            <div class="category-card" onclick="filterCompanies('ingredients')">
+                <div class="category-icon">🧪</div>
+                <div class="category-title">Raw Materials</div>
+                <div class="category-count">280+ Suppliers</div>
+            </div>
+
+            <div class="category-card" onclick="filterCompanies('packaging')">
+                <div class="category-icon">📦</div>
+                <div class="category-title">Packaging</div>
+                <div class="category-count">350+ Manufacturers</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section expo-section" id="exhibitions">
+        <h2 class="section-title">International Beauty Exhibitions</h2>
+        <p class="section-subtitle">Korean companies featured at major global beauty shows</p>
+        
+        <div class="expo-filter">
+            <button class="filter-btn active" onclick="filterExpo('all')">All Exhibitions</button>
+            <button class="filter-btn" onclick="filterExpo('cosmoprof')">Cosmoprof</button>
+            <button class="filter-btn" onclick="filterExpo('in-cosmetics')">in-cosmetics</button>
+            <button class="filter-btn" onclick="filterExpo('beautyworld')">Beautyworld</button>
+            <button class="filter-btn" onclick="filterExpo('pcd')">PCD Congress</button>
+        </div>
+
+        <div class="expo-grid">
+            <div class="expo-card" data-expo="cosmoprof">
+                <div class="expo-image">🇭🇰</div>
+                <div class="expo-content">
+                    <span class="expo-location">Hong Kong</span>
+                    <div class="expo-name">Cosmoprof Asia 2025</div>
+                    <div class="expo-date">November 12-14, 2025</div>
+                    <div class="expo-companies">📊 480 Korean exhibitors</div>
+                </div>
+            </div>
+
+            <div class="expo-card" data-expo="cosmoprof">
+                <div class="expo-image">🇺🇸</div>
+                <div class="expo-content">
+                    <span class="expo-location">Las Vegas, USA</span>
+                    <div class="expo-name">Cosmoprof North America 2025</div>
+                    <div class="expo-date">July 13-15, 2025</div>
+                    <div class="expo-companies">📊 118 Korean exhibitors</div>
+                </div>
+            </div>
+
+            <div class="expo-card" data-expo="cosmoprof">
+                <div class="expo-image">🇮🇹</div>
+                <div class="expo-content">
+                    <span class="expo-location">Bologna, Italy</span>
+                    <div class="expo-name">Cosmoprof Worldwide Bologna 2025</div>
+                    <div class="expo-date">March 13-17, 2025</div>
+                    <div class="expo-companies">📊 142 Korean exhibitors</div>
+                </div>
+            </div>
+
+            <div class="expo-card" data-expo="in-cosmetics">
+                <div class="expo-image">🇫🇷</div>
+                <div class="expo-content">
+                    <span class="expo-location">Paris, France</span>
+                    <div class="expo-name">in-cosmetics Global 2025</div>
+                    <div class="expo-date">April 2-4, 2025</div>
+                    <div class="expo-companies">📊 78 Korean exhibitors</div>
+                </div>
+            </div>
+
+            <div class="expo-card" data-expo="beautyworld">
+                <div class="expo-image">🇦🇪</div>
+                <div class="expo-content">
+                    <span class="expo-location">Dubai, UAE</span>
+                    <div class="expo-name">Beautyworld Middle East 2025</div>
+                    <div class="expo-date">October 28-30, 2025</div>
+                    <div class="expo-companies">📊 95 Korean exhibitors</div>
+                </div>
+            </div>
+
+            <div class="expo-card" data-expo="beautyworld">
+                <div class="expo-image">🇯🇵</div>
+                <div class="expo-content">
+                    <span class="expo-location">Tokyo, Japan</span>
+                    <div class="expo-name">Beautyworld Japan 2025</div>
+                    <div class="expo-date">May 12-14, 2025</div>
+                    <div class="expo-companies">📊 86 Korean exhibitors</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">1,900+</div>
+                <div class="stat-label">Registered Companies</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">45+</div>
+                <div class="stat-label">Countries Reached</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">580+</div>
+                <div class="stat-label">Exhibition Participants</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12+</div>
+                <div class="stat-label">Global Exhibitions</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">kbeautypavilion.com</div>
+                <p class="footer-desc">
+                    The premier B2B platform connecting global buyers with Korea's leading cosmetic manufacturers, OEM/ODM partners, ingredient suppliers, and packaging innovators.
+                </p>
+            </div>
+
+            <div>
+                <div class="footer-title">Directory</div>
+                <ul class="footer-links">
+                    <li><a href="#brands">Cosmetic Brands</a></li>
+                    <li><a href="#oem">OEM/ODM</a></li>
+                    <li><a href="#ingredients">Raw Materials</a></li>
+                    <li><a href="#packaging">Packaging</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-title">Exhibitions</div>
+                <ul class="footer-links">
+                    <li><a href="#cosmoprof">Cosmoprof</a></li>
+                    <li><a href="#in-cosmetics">in-cosmetics</a></li>
+                    <li><a href="#beautyworld">Beautyworld</a></li>
+                    <li><a href="#pcd">PCD Congress</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#partnership">Partnership</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 K-Beauty Pavilion. All rights reserved. | Connecting Korean Beauty Innovation with the World
+        </div>
+    </footer>
+
+    <script>
+        function filterCompanies(category) {
+            alert(`Filtering companies by: ${category}\n\nThis would display detailed company listings in the full version.`);
+        }
+
+        function filterExpo(expo) {
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.expo-card');
+            cards.forEach(card => {
+                if (expo === 'all' || card.dataset.expo === expo) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
